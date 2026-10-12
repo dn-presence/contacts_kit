@@ -1,0 +1,41 @@
+name: contacts_kit
+description: >-
+  flutter_contacts for DartNative: the FlutterContacts API (contacts CRUD,
+  permissions, groups, accounts, native picker/viewer/editor/creator,
+  change listeners, vCard, SIM, blocked numbers, ringtones) on the Contacts
+  framework and ContactsContract over FFI, with no platform channels.
+version: 0.1.0
+repository: https://github.com/edkluivert/contacts_kit
+topics:
+  - dartnative
+  - contacts
+
+environment:
+  sdk: ^3.11.0
+
+# `dn pub get` resolves dartnative from the installed SDK.
+dependencies:
+  dartnative: ^1.0.0
+  ffi: ^2.1.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.32.0
+
+# iOS links the Swift sources in ios/ as an FFI plugin. Android registers
+# ContactsKitPlugin, which loads libcontacts_kit.so so JNI_OnLoad runs.
+# The registrant block makes `dn pub get` add the loadSymbols() call to the
+# app's lib/dartnative_plugin_registrant.dart.
+dartnative:
+  plugin:
+    platforms:
+      ios:
+        ffiPlugin: true
+      android:
+        package: com.kluivert.contactskit
+        pluginClass: ContactsKitPlugin
+  registrant:
+    imports:
+      - package:contacts_kit/contacts_kit.dart
+    calls:
+      - ContactsKitFFIBindings.loadSymbols();

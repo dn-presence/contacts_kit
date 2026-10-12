@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      The app declares READ_CONTACTS and/or WRITE_CONTACTS itself, as with
+      flutter_contacts.
+    -->
+    <application>
+        <!--
+          Invisible proxy that owns the picker/editor/creator results and the
+          permission dialog: the DartNative embedding exposes no
+          activity-result or permission-result hooks to plugins.
+        -->
+        <activity
+            android:name="com.kluivert.contactskit.ContactsKitProxyActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+</manifest>
