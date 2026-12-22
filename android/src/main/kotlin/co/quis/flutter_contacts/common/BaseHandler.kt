@@ -36,8 +36,8 @@ abstract class BaseHandler(
     }
 
     /**
-     * Implement this method to handle the actual method call logic. Results should be posted to the
-     * main handler using [postResult].
+     * Implement this method to handle the actual method call logic. Results should be sent with
+     * [postResult], which delivers them on the main thread.
      */
     protected abstract fun handleImpl(
         call: MethodCall,
@@ -48,7 +48,9 @@ abstract class BaseHandler(
         result: MethodChannel.Result,
         value: Any?,
     ) {
-        mainHandler.post { result.success(value) }
+        // Called here and not posted: the result turns [value] into JSON, which for a large
+        // address book must not run on the main thread, and then posts the answer to it itself.
+        result.success(value)
     }
 
     protected fun postError(
